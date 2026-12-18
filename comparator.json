@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SteklovLean.Palomar.Paper1.ChallengeV2",
+  "solution_module": "SteklovLean.Palomar.Paper1.SolutionV2",
+  "theorem_names": ["Palomar.Paper1.main_body", "Palomar.Paper1.codimension", "Palomar.Paper1.fraser_sargent"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

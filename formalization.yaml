@@ -1,0 +1,111 @@
+version: v0.4
+
+project:
+  name: "Steklov spectra on exterior free-boundary minimal surfaces: coordinate normalization, arbitrary codimension, and an explicit example"
+  description: |
+    A Lean 4 / Mathlib formalization of the main spectral results of
+    I. Kozyrev, "Steklov Spectra on Non-Compact Exterior Free-Boundary
+    Minimal Surfaces" (arXiv:2609.29318). On a free-boundary minimal surface
+    lying outside a ball and having finitely many regular ends, the
+    Dirichlet-to-Neumann (Steklov) problem is not essentially self-adjoint;
+    its self-adjoint realizations are classified by Lagrangian complements
+    in a finite-dimensional symplectic space of asymptotic data at the ends.
+
+    Three theorems are checked.
+    (1) main_body: for a surface in R^3 with one regular (graphical) end,
+    every Lagrangian normalization yields a self-adjoint realization with
+    compact resolvent, and in the non-planar case there is a unique
+    normalization compatible with the coordinate functions; for it the
+    negative spectrum is exactly {-1}, with multiplicity 3.
+    (2) codimension: for an intrinsic surface with finitely many regular
+    ends (any number L >= 1, any truncation orders N_l >= 1) the
+    realizations are self-adjoint with compact resolvent and H^1 form
+    domain; for a proper minimal immersion into R^n outside the ball, the
+    coordinate-compatible normalizations form a nonempty affine family of
+    dimension (N-k)(N-k+1)/2, every coordinate boundary function is a
+    (-1)-eigenfunction, and when k = N the normalization is unique and the
+    negative spectrum is exactly {-1} with multiplicity N.
+    (3) fraser_sargent: the hypotheses of (2) are met by an explicit
+    surface, the exterior Fraser-Sargent surface EFS_{2,1}
+    in R^4 of Medvedev-Morozov (end of multiplicity 2, N = 3, k = 2).
+
+    Not formalized: the pseudodifferential (symbol) description of the
+    operator, the comparison of counting functions with a compactified
+    Dirichlet-to-Neumann operator, the compact case L = 0, and N_l = 0.
+  authors:
+    - "Igor Kozyrev"
+  responsible_maintainers:
+    - "Igor Kozyrev"
+  orcid:
+    "Igor Kozyrev": "0009-0001-9099-7320"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DG, math.SP, math.AP]
+  msc2020: [53A10, 58J50, 35P15, 49Q05]
+
+sources:
+  - title: "Steklov Spectra on Non-Compact Exterior Free-Boundary Minimal Surfaces"
+    type: paper
+    authors: ["Igor Kozyrev"]
+    id: "arXiv:2609.29318"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Formalizes thm:main_body in full; the spectral part of thm:codim_discrete
+      (self-adjointness, compact resolvent, discrete spectrum, H^1 domain);
+      thm:codim_coord_eigen in full; and the explicit example of the
+      support section on EFS_{2,1}. Excluded: the pseudodifferential
+      statement and the counting-function comparison of thm:codim_discrete.
+  - title: "On the index of Fraser-Sargent-type minimal surfaces"
+    type: paper
+    authors: ["V. Medvedev", "E. Morozov"]
+    id: "doi:10.1002/mana.12035"
+    relationship: background
+    note: "Math. Nachr. 298(9) (2025), 3007-3026. Introduces the exterior Fraser-Sargent surfaces EFS_{k,l} in R^4 outside B^4; the explicit example EFS_{2,1} is taken from this family."
+
+related_formalizations: []
+
+scope:
+  formalized:
+    - "Palomar.Paper1.main_body"
+    - "Palomar.Paper1.codimension"
+    - "Palomar.Paper1.fraser_sargent"
+  exclusions:
+    - "Classical pseudodifferential operator of order 1 with principal symbol |xi| (part of thm:codim_discrete)."
+    - "Comparison of the eigenvalue counting function with a compactified Dirichlet-to-Neumann operator, including the rank bound."
+    - "Compact case L = 0 and truncation orders N_l = 0."
+    - "For k < N: no claim that the negative spectrum is {-1} and no uniqueness."
+  hypotheses_notes:
+    - "Ends in codimension are given as intrinsic regular ends (explicit conformal charts with exponential asymptotics), not derived from finite total curvature."
+    - "main_body assumes a regular graphical end in R^3; the passage from finite total curvature to such an end (Huber, Osserman, Schoen) is not part of this entry."
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI Codex CLI 0.177.4 (model gpt-6.3-astra, reasoning effort xhigh) running on a dedicated server"
+      notes: >-
+        Wrote essentially all Lean code (library, Challenge and Solution
+        modules, bridge, build slicing), working from goal documents written
+        by the author and the coordinating agent.
+    - method: agent
+      tool_setup: "Anthropic Claude Code (Claude Opus 5.5)"
+      notes: >-
+        Coordination: goal documents, scope proposals, and independent
+        re-runs of the export, Comparator and NanoDa checks.
+    - method: manual
+      notes: >-
+        The author wrote the paper, chose the scope, and approved every
+        Challenge statement and the one semantic correction of a definition
+        (boundary derivative of inverse charts, mfderiv -> mfderivWithin).
+
+review:
+  status: "author-verified statements; agent-reviewed proofs; kernel-checked"
+  notes: >-
+    Statements were read and approved by the author against the paper.
+    A separate semantic audit (65 derivative/smoothness occurrences) was run
+    after a boundary-derivative error was found and corrected. Proofs are
+    checked by the Lean kernel, lake comparator, con-ron, con-leche and NanoDa;
+    a second agent repeated the export, Comparator and NanoDa runs with
+    byte-identical exports.
