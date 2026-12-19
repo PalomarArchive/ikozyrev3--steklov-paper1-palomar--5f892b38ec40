@@ -15,23 +15,40 @@ The statement file is `SteklovLean/Palomar/Paper1/ChallengeV2.lean`; it
 imports only Mathlib. The proofs are in `SolutionV2.lean` and the library
 `SteklovLean`. `comparator.json` lists three theorems.
 
+In both geometric theorems every connected component of the surface is
+required to meet the boundary. (Without this, a closed component could be
+added, and the harmonic extension of a boundary function would no longer be
+unique.)
+
+A *normalization* is a Lagrangian complement W in the finite-dimensional
+symplectic space of asymptotic data at the ends. For each normalization the
+*realization* A_W is defined in the Challenge as the closure of the graph of
+the smooth Dirichlet-to-Neumann map normalized by W (`Realizes`); the theorems
+prove that this closure is a self-adjoint operator. The paper also says that a
+common initial operator is not essentially self-adjoint and that the A_W
+exhaust its self-adjoint extensions; these two statements are **not** part of
+the formal statements.
+
 * **`Palomar.Paper1.main_body`.** A free-boundary minimal surface in ℝ³
-  outside the unit ball with one regular (graphical) end. Every Lagrangian
-  normalization of the asymptotic data gives a self-adjoint realization of
-  the Dirichlet-to-Neumann operator with compact resolvent. If the surface is
-  not planar, exactly one normalization is compatible with the coordinate
-  functions, and its negative spectrum is {−1} with multiplicity 3.
+  outside the unit ball with one regular (graphical) end. For every
+  normalization the realization is self-adjoint with compact resolvent. If
+  the surface is not planar, exactly one normalization is compatible with the
+  coordinate functions, and its negative spectrum is {−1} with
+  multiplicity 3.
 
 * **`Palomar.Paper1.codimension`.** An intrinsic surface with boundary and
   L ≥ 1 regular ends, with truncation orders N_l ≥ 1 and
-  N = Σ (2N_l + 1). Every Lagrangian complement W of the trace space q(K)
-  gives a self-adjoint realization on L²(∂M, ds) with compact resolvent and
-  form domain H¹. For a proper minimal immersion into ℝⁿ outside the ball,
-  let X be the admissible coordinate directions and k = dim X − dim X₀. Then:
-  the complements containing V = q(X) form a nonempty affine family of
-  dimension (N−k)(N−k+1)/2; every admissible coordinate boundary function is
-  a (−1)-eigenfunction of every such realization; and if k = N the
-  normalization is unique and its negative spectrum is {−1} with
+  N = Σ (2N_l + 1). For every Lagrangian complement W of the trace space
+  q(K) the realization on L²(∂M, ds) is self-adjoint with compact resolvent,
+  and its operator domain is exactly the boundary H¹ space (`IsH1`). For a
+  proper minimal immersion into ℝⁿ outside the ball, let X be the admissible
+  coordinate directions and k = dim X − dim X₀. Then: the complements
+  containing V = q(X) (the normalizations compatible with the coordinate
+  functions) form a nonempty affine family of dimension (N−k)(N−k+1)/2,
+  parametrized by symmetric matrices; for each of them the boundary trace f
+  of every admissible coordinate combination lies in the operator domain and
+  satisfies Af = −f, so the nonzero traces are (−1)-eigenfunctions; and if
+  k = N the normalization is unique and its negative spectrum is {−1} with
   multiplicity N.
 
 * **`Palomar.Paper1.fraser_sargent`.** The hypotheses are not vacuous: the

@@ -5,25 +5,34 @@ project:
   description: |
     A Lean 4 / Mathlib formalization of the main spectral results of
     I. Kozyrev, "Steklov Spectra on Non-Compact Exterior Free-Boundary
-    Minimal Surfaces" (arXiv:2609.29318). On a free-boundary minimal surface
-    lying outside a ball and having finitely many regular ends, the
-    Dirichlet-to-Neumann (Steklov) problem is not essentially self-adjoint;
-    its self-adjoint realizations are classified by Lagrangian complements
-    in a finite-dimensional symplectic space of asymptotic data at the ends.
+    Minimal Surfaces" (arXiv:2609.29318). The setting is a free-boundary
+    minimal surface lying outside a ball, with finitely many regular ends,
+    every connected component of which meets the boundary. A normalization
+    is a Lagrangian complement in a finite-dimensional symplectic space of
+    asymptotic data at the ends. For each prescribed normalization the
+    formalization defines the Dirichlet-to-Neumann (Steklov) operator as the
+    closure of the graph of the normalized smooth Dirichlet-to-Neumann map
+    and proves that this closure is self-adjoint. The paper's further
+    statements that a common initial operator fails to be essentially
+    self-adjoint and that these realizations exhaust its self-adjoint
+    extensions are not part of the formal statements.
 
     Three theorems are checked.
     (1) main_body: for a surface in R^3 with one regular (graphical) end,
-    every Lagrangian normalization yields a self-adjoint realization with
-    compact resolvent, and in the non-planar case there is a unique
-    normalization compatible with the coordinate functions; for it the
-    negative spectrum is exactly {-1}, with multiplicity 3.
+    every normalization yields a self-adjoint realization with compact
+    resolvent, and in the non-planar case there is a unique normalization
+    compatible with the coordinate functions; for it the negative spectrum
+    is exactly {-1}, with multiplicity 3.
     (2) codimension: for an intrinsic surface with finitely many regular
-    ends (any number L >= 1, any truncation orders N_l >= 1) the
-    realizations are self-adjoint with compact resolvent and H^1 form
-    domain; for a proper minimal immersion into R^n outside the ball, the
-    coordinate-compatible normalizations form a nonempty affine family of
-    dimension (N-k)(N-k+1)/2, every coordinate boundary function is a
-    (-1)-eigenfunction, and when k = N the normalization is unique and the
+    ends (any number L >= 1, any truncation orders N_l >= 1) each
+    realization is self-adjoint with compact resolvent, and its operator
+    domain is exactly the boundary H^1 space. For a proper minimal immersion
+    into R^n outside the ball, the normalizations compatible with the
+    coordinate functions form a nonempty affine family of dimension
+    (N-k)(N-k+1)/2 (parametrized by symmetric matrices); for each of them
+    the boundary trace f of every admissible coordinate combination lies in
+    the operator domain and satisfies Af = -f, so the nonzero traces are
+    (-1)-eigenfunctions; and when k = N the normalization is unique and the
     negative spectrum is exactly {-1} with multiplicity N.
     (3) fraser_sargent: the hypotheses of (2) are met by an explicit
     surface, the exterior Fraser-Sargent surface EFS_{2,1}
@@ -53,7 +62,7 @@ sources:
     author_endorsement: participated
     note: >-
       Formalizes thm:main_body in full; the spectral part of thm:codim_discrete
-      (self-adjointness, compact resolvent, discrete spectrum, H^1 domain);
+      (self-adjointness, compact resolvent, discrete spectrum, H^1 operator domain);
       thm:codim_coord_eigen in full; and the explicit example of the
       support section on EFS_{2,1}. Excluded: the pseudodifferential
       statement and the counting-function comparison of thm:codim_discrete.
